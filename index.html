@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Grannjobb – småjobb i grannskapet</title>
+  <meta name="description" content="Grannar lägger upp småjobb som snöskottning och gräsklippning. Ungdomar tar jobben och får betalt via Swish.">
+  <meta name="theme-color" content="#142B4A">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#hitta"><i aria-hidden="true"></i>Grannjobb</a>
+      <nav aria-label="Huvudmeny">
+        <a href="#hitta" data-view="hitta">Hitta jobb</a>
+        <a href="#lagg-upp" data-view="lagg-upp">Lägg upp jobb</a>
+        <a href="#mina" data-view="mina">Mina jobb</a>
+        <a href="#konto" data-view="konto" id="nav-konto">Logga in</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap intro">
+    <h1>Småjobb i grannskapet, utförda av ungdomar</h1>
+    <p>Grannar lägger upp uppdrag som snöskottning, gräsklippning eller hundpromenader. Ungdomar från 13 år tar jobbet, gör det och får betalt via Swish när beställaren godkänt.</p>
+  </div>
+
+  <div class="wrap">
+    <div id="banner" class="note" hidden></div>
+    <main>
+      <section id="view-hitta" aria-label="Lediga jobb">
+        <div class="filters" id="filters"></div>
+        <div id="find-list"></div>
+      </section>
+
+      <section id="view-lagg-upp" hidden aria-label="Lägg upp jobb">
+        <div id="post-gate"></div>
+        <form id="post-form" novalidate hidden>
+          <label>Vad behöver du hjälp med?
+            <input id="f-title" required maxlength="80" placeholder="Skotta uppfart och trappa">
+          </label>
+          <div class="row">
+            <label>Kategori <select id="f-cat"></select></label>
+            <label>Ersättning (kr)
+              <input id="f-price" type="number" inputmode="numeric" min="20" max="5000" step="10" required placeholder="150">
+            </label>
+          </div>
+          <div class="row">
+            <label>Område <span class="hint">Syns för alla, t.ex. stadsdel</span>
+              <input id="f-area" required maxlength="40" placeholder="Bergsjön">
+            </label>
+            <label>Datum <input id="f-when" type="date" required></label>
+          </div>
+          <div class="row">
+            <label>Lägsta ålder
+              <select id="f-age">
+                <option value="13">13 år</option>
+                <option value="15" selected>15 år</option>
+                <option value="16">16 år</option>
+                <option value="18">18 år</option>
+              </select>
+            </label>
+            <label>Uppskattad tid
+              <select id="f-dur">
+                <option>30 min</option><option selected>1 timme</option><option>2 timmar</option><option>Halv dag</option>
+              </select>
+            </label>
+          </div>
+          <label>Beskrivning <span class="hint">Vad ska göras, finns redskap? Skriv inte portkod här.</span>
+            <textarea id="f-desc" maxlength="500" placeholder="Ca 15 meter uppfart. Spade och sandlåda finns vid garaget."></textarea>
+          </label>
+          <fieldset>
+            <legend>Visas bara för den som bokar jobbet</legend>
+            <div class="row">
+              <label>Adress <input id="f-address" required maxlength="120" autocomplete="street-address" placeholder="Storgatan 1"></label>
+              <label>Telefon (för Swish och kontakt) <input id="f-phone" required maxlength="20" type="tel" autocomplete="tel" placeholder="070-123 45 67"></label>
+            </div>
+          </fieldset>
+          <label class="check"><input id="f-ok" type="checkbox"> Jag betalar via Swish när jobbet är utfört och godkänt.</label>
+          <div id="form-err" class="note" hidden></div>
+          <div class="actions"><button class="btn" type="submit" id="f-submit">Publicera jobbet</button></div>
+        </form>
+      </section>
+
+      <section id="view-mina" hidden aria-label="Mina jobb">
+        <div id="mine-list"></div>
+      </section>
+
+      <section id="view-konto" hidden aria-label="Konto">
+        <div id="account"></div>
+      </section>
+
+      <aside>
+        <div class="panel" id="earn-panel">
+          <h2>Dina intäkter</h2>
+          <div class="earn" id="earn">0 kr</div>
+          <div class="earn-sub" id="earn-sub">Ta ditt första jobb för att börja tjäna.</div>
+        </div>
+        <div class="panel">
+          <h2>Så funkar det</h2>
+          <ol>
+            <li>En granne lägger upp ett jobb med pris och datum.</li>
+            <li>En ungdom bokar jobbet och ser då adress och telefon.</li>
+            <li>Ungdomen gör jobbet och markerar det som klart.</li>
+            <li>Grannen godkänner och Swishar.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h2>Trygghet</h2>
+          <ul>
+            <li>13–15 år: bara lätta jobb, max 2 timmar en skoldag.</li>
+            <li>Under 16 år krävs målsmans godkännande.</li>
+            <li>Berätta alltid för en vuxen vart du går.</li>
+            <li>Gå aldrig in i någons hem om det inte är överenskommet.</li>
+            <li>Inga farliga redskap eller arbete på tak.</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <footer class="wrap">
+    <p>Grannjobb förmedlar kontakt mellan grannar och ungdomar. Betalning sker direkt mellan er via Swish.</p>
+  </footer>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
